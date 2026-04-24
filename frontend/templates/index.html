@@ -1,0 +1,25 @@
+{% include "header.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index Page</title>
+</head>
+<body>
+    {% block content %}
+    <div class="header">
+    <header><h2>-----Hospital Management System----- </h2></header></div>
+    
+    <div class="entry_buttons">
+        <a href=" {% url 'Login_page' %}"><button class="btn btn-outline-secondary" type="button">Login</button></a><br> <br>
+        <a href="{% url 'Emp_registration'%}"><button class="btn btn-outline-secondary" type="button">create_account</button></a>
+    </div>
+    {% endblock %}
+</body>
+<script>
+    ${document}.ready(function(){
+        ${".alert"}.hide(4000);
+    });
+</script>
+</html>

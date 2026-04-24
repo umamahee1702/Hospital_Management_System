@@ -1,0 +1,29 @@
+{% include "header.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease</title>
+</head>
+<body>
+    <header class="header"><h2> -----Disease-----</h2></header>
+    
+    <main class="issue_form">
+        <form action="{% url "insert_issue" %}" method="POST" class="container pt-2" style="margin: 100px">
+        {% csrf_token %}
+<div class="col-md-offset-4 col-md-4">
+    <label> Patient Name: </label>
+    <input name="patient_name" placeholder="enter ur name" type="text" class="form-control"></div>
+    <div class="col-md-offset-4 col-md-4">
+    <label > Disease : </label>
+    <input name="description" placeholder="enter ur disease" type="text" class="form-control"></div><br>
+
+<button class="btn btn-primary" type="submit">Register</button>
+        
+        </form>
+    </main>
+</body>
+</html>
+

@@ -1,0 +1,47 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="header"><header>-----Login Page-----</header></div>
+<form method="post" class="container pt-5" style="margin:100px">
+    {% csrf_token %}
+    <div class="login_form">
+    <div class="col-md-offset-4 col-md-4">
+    <label for="username">username</label>
+    <input id="username" type="text" placeholder="username" class="form-control" name="username"></div><br>
+    <div class="col-md-offset-4 col-md-4">
+    <label for="password">password</label>
+    <input id="password" type="password" placeholder="password" class="form-control" name="password"></div><br>
+    <input type="radio" id="admin" name="role"value="admin">
+    <label for="admin">Admin</label>
+    <input type="radio" id="doc" name="role" value="doctor">
+    <label for="doc">Doctor</label>
+    <input type="radio" id="pat" name="role" value="patient">
+    <label for="pat">Patient</label><br><br>
+    
+    <button class="btn btn-danger" type="reset">Clear</button>
+    <button class="btn btn-success" type="submit">Submit</button>
+    <a href="{% url 'Emp_registration'%}"><button class="btn btn-outline-secondary" type="button">create_account</button></a>
+    </div>
+    
+</form>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+            {% else %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+<script>
+    $(document).ready(function(){
+        $(".alert").hide(4000);
+    });
+</script>
+
+{% endblock%}

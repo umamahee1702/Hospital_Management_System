@@ -1,0 +1,60 @@
+{% include "header.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor</title>
+</head>
+<body>
+    {% block content %}
+    <header class="header"><h2> patient details </h2></header>
+    <main class="container">
+    <div>
+        <table class="td_table">
+            <tr>
+                <th>Patient_name</th>
+                <th>issue</th>
+                <th>raising date</th>
+                <th>reject</th>
+                <th>accept</th>
+            </tr>
+            {% for j in data %}
+            <tr>
+                <td>{{j.m_patient_name}}</td>
+                <td>{{j.m_issue}}</td>
+                <td>{{j.entry_time}}</td>
+                <td onclick="alert_box2()"><a href="{% url 'reject' j.id %}">reject</a></td> 
+                <td onclick="alert_box()" id="accept">
+                    {% if j.status %}
+                    <span style="color:green"> Approved</span>
+                    {% else %}
+                    <a href="{% url 'accept' j.id %}">accept</a></td>
+                    {% endif %}
+                    
+            </tr>
+
+    {% endfor %}
+        </main>
+
+    <script>
+        function alert_box(){
+            let a=prompt("enter the date: ")
+            a=Date.parseInt(a)
+            document.getElementById('accept', "accepted").innerHTML
+        }
+        function alert_box2(){
+            let b=prompt("enter the reason: ")
+            a=Text.toString(b)
+        }
+
+    </script>
+
+
+
+
+
+    {% endblock  %}</table></div>
+</body>
+</html>

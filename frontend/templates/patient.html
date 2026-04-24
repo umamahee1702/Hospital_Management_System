@@ -1,0 +1,46 @@
+{% include "header.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>patient page</title>
+</head>
+<body>
+    <header class="header"><h2> patient details </h2>
+        <a href="{% url 'insert_issue' %}">
+            <div >
+        <button id="insert_issue" >+</button></a></div>
+        
+    </header>
+    <main class="container"> 
+        <table>
+            <tr class="td_table">
+                <th>s.no</th>
+                <th>patient_name</th>
+                <th>issue</th>
+                <th>date</th> 
+                <th>Waiting for accept</th>
+            </tr>
+            {% for i in data %}
+            <div >
+            <tr class="td_data">
+                <td>{{i.id}}</td>
+                <td>{{i.m_patient_name}}</td>
+                <td>{{i.m_issue}}</td>
+                <td>{{i.entry_time}}</td>
+                <td>
+                    {% if i.status %}
+                    Approved
+                    {% else %}
+                    Not approved
+                    {% endif %}
+                </td>
+            </tr></div>
+            {% endfor %}
+        </table>
+    </main>
+    
+</body>
+</html>

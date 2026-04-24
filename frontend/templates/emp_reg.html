@@ -1,0 +1,48 @@
+{% include "header.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emp_registration page</title>
+    <!-- <link rel="stylesheet" href="{% static "css/style.css" %}"> -->
+</head>
+<body>
+    <header class="header"><h2> Employee Registration </h2></header>
+    <main class="issue_form">
+        
+
+        <form class="container pt-3" action="{% url 'Emp_registration' %}" method="post" style="margin:00px">
+            {% csrf_token %}
+            <div class="col-md-offset-4 col-md-4">
+            <label for="emp_name">Employee Name:</label>
+            <input name="emp_name" type="text" placeholder="enter name"></div>
+            <div class="col-md-offset-4 col-md-4">
+            <label for="password">Employee Password:</label>
+            <input name="emp_pwd" type="text" placeholder="enter password"></div>
+            <div class="col-md-offset-4 col-md-4">
+            <label for="mail">Employee Role:</label>
+            <input name="emp_role" type="text" placeholder="enter role"></div><br>
+            <button class="btn btn-primary">Register</button>
+        </form>
+        {% comment %} <table class="emp_table">
+            <tr>
+                <th>s.no</th>
+                <th>Emp_name</th>
+                <th>password</th>
+                <th>Role</th>    
+            </tr>
+            {% for i in data %}
+            <div class="emp_data">
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.m_emp_name}}</td>
+                <td>{{i.m_emp_pwd}}</td>
+                <td>{{i.m_emp_role}}</td>
+            </tr></div>
+            {% endfor %}
+        </table>
+    </main> {% endcomment %}
+</body>
+</html>
